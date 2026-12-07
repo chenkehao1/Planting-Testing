@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>种植环境监测</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌱</text></svg>">
+<meta name="theme-color" content="#f9f9f9" id="theme-color">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+  <header class="page-head">
+    <div>
+      <h1>种植环境监测</h1>
+      <p class="subtitle">空气温度 · 空气湿度 · 土壤湿度</p>
+    </div>
+    <div class="head-right">
+      <div class="status" id="status-wrap">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" aria-live="polite">等待数据</span>
+        <span class="status-time" id="status-time"></span>
+      </div>
+      <button id="theme-btn" type="button" aria-label="切换深浅主题">🌙</button>
+    </div>
+  </header>
+
+  <div id="error" class="error" hidden></div>
+
+  <main>
+    <!-- 当前读数卡片（JS 生成） -->
+    <section class="kpi-row" id="kpi-row" aria-label="当前读数"></section>
+
+    <!-- 时间范围筛选：作用于下方所有卡片、图表和表格 -->
+    <div class="filter-row" role="group" aria-label="时间范围">
+      <span class="filter-label">时间范围</span>
+      <div class="seg" id="range-seg"></div>
+    </div>
+
+    <!-- 历史趋势（JS 生成，三个小倍数折线图） -->
+    <section class="charts" id="charts" aria-label="历史趋势"></section>
+
+    <!-- 数据表视图 -->
+    <section class="table-card" aria-label="最近读数">
+      <header class="card-head">
+        <h2>最近读数</h2>
+        <span class="note" id="table-note"></span>
+      </header>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>时间</th><th>空气温度</th><th>空气湿度</th><th>土壤湿度</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>硬件数据接口 <code>POST /api/data</code> · 网页每 10 秒自动刷新 · ESP32 示例见 <code>esp32/</code> 目录</footer>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

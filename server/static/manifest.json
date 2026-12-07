@@ -1,0 +1,17 @@
+{
+  "name": "种植环境监测",
+  "short_name": "种植监测",
+  "description": "实时展示空气温度、空气湿度和土壤湿度",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9f9",
+  "theme_color": "#f9f9f9",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

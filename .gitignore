@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+
+# 数据文件
+server/readings.db*
+
+# 实际配置（含数据库密码、api_token 等敏感信息，勿提交）
+config/config.json
